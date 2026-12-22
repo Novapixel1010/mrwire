@@ -1,0 +1,1103 @@
+{
+  "title": "Aqara Dual Relay Module T2 - Wiring Schematic Diagram",
+  "subtitle": "4 Lights Split into 2 Independent Channels with 1 Master Wall Switch",
+  "notes": "Note: Wet Contact Mode (red jumper bridges LIN to LOUT)\nSwitch controls Channel 1 directly; automate Channel 2 to follow via Home Assistant/Aqara App\nThe switch on COM and S1 must be a dry contact rated for the supply voltage. Never land hot or neutral on COM, S1, or S2.",
+  "canvas_json": {
+    "version": 1,
+    "components": [
+      {
+        "id": "breaker",
+        "type": "breaker",
+        "name": "120V AC\nBreaker Panel",
+        "position": {
+          "x": 80,
+          "y": 310
+        },
+        "properties": {
+          "voltage": 120,
+          "amperage": 15
+        },
+        "terminals": [
+          {
+            "id": "HOT",
+            "label": "HOT (breaker)",
+            "role": "hot_line",
+            "positionOffset": {
+              "x": 80,
+              "y": 40
+            },
+            "direction": "right",
+            "connectionLimit": 1
+          },
+          {
+            "id": "NEUTRAL",
+            "label": "NEUTRAL bus",
+            "role": "neutral",
+            "positionOffset": {
+              "x": 80,
+              "y": 80
+            },
+            "direction": "right",
+            "connectionLimit": 8
+          },
+          {
+            "id": "GROUND",
+            "label": "GROUND bus",
+            "role": "ground",
+            "positionOffset": {
+              "x": 80,
+              "y": 120
+            },
+            "direction": "right",
+            "connectionLimit": 8
+          }
+        ]
+      },
+      {
+        "id": "switch",
+        "type": "switch_single",
+        "name": "Master\nWall Switch",
+        "position": {
+          "x": 320,
+          "y": 500
+        },
+        "properties": {
+          "voltage": 120,
+          "amperage": 15,
+          "switchStyle": "toggle"
+        },
+        "terminals": [
+          {
+            "id": "LINE",
+            "label": "LINE",
+            "role": "hot_line",
+            "positionOffset": {
+              "x": 70,
+              "y": 50
+            },
+            "direction": "right",
+            "connectionLimit": 1
+          },
+          {
+            "id": "LOAD",
+            "label": "LOAD",
+            "role": "switched_load",
+            "positionOffset": {
+              "x": 70,
+              "y": 110
+            },
+            "direction": "right",
+            "connectionLimit": 1
+          },
+          {
+            "id": "GROUND",
+            "label": "GROUND",
+            "role": "ground",
+            "positionOffset": {
+              "x": 10,
+              "y": 110
+            },
+            "direction": "left",
+            "connectionLimit": 1
+          }
+        ]
+      },
+      {
+        "id": "relay",
+        "type": "aqara_t2",
+        "name": "Aqara\nDual Relay Module T2",
+        "position": {
+          "x": 560,
+          "y": 160
+        },
+        "properties": {
+          "voltage": 120,
+          "amperage": 10,
+          "aqaraMode": "wet_contact",
+          "jumperBridge": true
+        },
+        "terminals": [
+          {
+            "id": "L",
+            "label": "L",
+            "role": "hot_line",
+            "positionOffset": {
+              "x": 30,
+              "y": 220
+            },
+            "direction": "down",
+            "connectionLimit": 1
+          },
+          {
+            "id": "N",
+            "label": "N",
+            "role": "neutral",
+            "positionOffset": {
+              "x": 60,
+              "y": 220
+            },
+            "direction": "down",
+            "connectionLimit": 1
+          },
+          {
+            "id": "LIN",
+            "label": "LIN",
+            "role": "jumper",
+            "positionOffset": {
+              "x": 90,
+              "y": 220
+            },
+            "direction": "down",
+            "connectionLimit": 2
+          },
+          {
+            "id": "LOUT",
+            "label": "LOUT",
+            "role": "jumper",
+            "positionOffset": {
+              "x": 120,
+              "y": 220
+            },
+            "direction": "down",
+            "connectionLimit": 2
+          },
+          {
+            "id": "L1",
+            "label": "L1",
+            "role": "switched_load",
+            "positionOffset": {
+              "x": 150,
+              "y": 220
+            },
+            "direction": "down",
+            "connectionLimit": 1
+          },
+          {
+            "id": "L2",
+            "label": "L2",
+            "role": "switched_load",
+            "positionOffset": {
+              "x": 180,
+              "y": 220
+            },
+            "direction": "down",
+            "connectionLimit": 1
+          },
+          {
+            "id": "COM",
+            "label": "COM",
+            "role": "low_voltage_control",
+            "positionOffset": {
+              "x": 210,
+              "y": 220
+            },
+            "direction": "down",
+            "connectionLimit": 2
+          },
+          {
+            "id": "S1",
+            "label": "S1",
+            "role": "low_voltage_control",
+            "positionOffset": {
+              "x": 240,
+              "y": 220
+            },
+            "direction": "down",
+            "connectionLimit": 1
+          },
+          {
+            "id": "S2",
+            "label": "S2",
+            "role": "low_voltage_control",
+            "positionOffset": {
+              "x": 270,
+              "y": 220
+            },
+            "direction": "down",
+            "connectionLimit": 1
+          }
+        ]
+      },
+      {
+        "id": "light1",
+        "type": "light_fixture",
+        "name": "Light #1\n(Single Light)",
+        "position": {
+          "x": 1090,
+          "y": 150
+        },
+        "properties": {
+          "voltage": 120,
+          "amperage": 0.1
+        },
+        "terminals": [
+          {
+            "id": "HOT",
+            "label": "HOT lead",
+            "role": "hot_line",
+            "positionOffset": {
+              "x": 0,
+              "y": 20
+            },
+            "direction": "left",
+            "connectionLimit": 4
+          },
+          {
+            "id": "NEUTRAL",
+            "label": "NEUTRAL lead",
+            "role": "neutral",
+            "positionOffset": {
+              "x": 0,
+              "y": 40
+            },
+            "direction": "left",
+            "connectionLimit": 4
+          },
+          {
+            "id": "GROUND",
+            "label": "GROUND lead",
+            "role": "ground",
+            "positionOffset": {
+              "x": 0,
+              "y": 60
+            },
+            "direction": "left",
+            "connectionLimit": 4
+          }
+        ]
+      },
+      {
+        "id": "light2",
+        "type": "light_fixture",
+        "name": "Light #2",
+        "position": {
+          "x": 1090,
+          "y": 290
+        },
+        "properties": {
+          "voltage": 120,
+          "amperage": 0.1,
+          "groupLabel": "Lights #2, #3, & #4\n(Group of 3)"
+        },
+        "terminals": [
+          {
+            "id": "HOT",
+            "label": "HOT lead",
+            "role": "hot_line",
+            "positionOffset": {
+              "x": 0,
+              "y": 20
+            },
+            "direction": "left",
+            "connectionLimit": 4
+          },
+          {
+            "id": "NEUTRAL",
+            "label": "NEUTRAL lead",
+            "role": "neutral",
+            "positionOffset": {
+              "x": 0,
+              "y": 40
+            },
+            "direction": "left",
+            "connectionLimit": 4
+          },
+          {
+            "id": "GROUND",
+            "label": "GROUND lead",
+            "role": "ground",
+            "positionOffset": {
+              "x": 0,
+              "y": 60
+            },
+            "direction": "left",
+            "connectionLimit": 4
+          }
+        ]
+      },
+      {
+        "id": "light3",
+        "type": "light_fixture",
+        "name": "Light #3",
+        "position": {
+          "x": 1090,
+          "y": 410
+        },
+        "properties": {
+          "voltage": 120,
+          "amperage": 0.1,
+          "groupLabel": "Lights #2, #3, & #4\n(Group of 3)"
+        },
+        "terminals": [
+          {
+            "id": "HOT",
+            "label": "HOT lead",
+            "role": "hot_line",
+            "positionOffset": {
+              "x": 0,
+              "y": 20
+            },
+            "direction": "left",
+            "connectionLimit": 4
+          },
+          {
+            "id": "NEUTRAL",
+            "label": "NEUTRAL lead",
+            "role": "neutral",
+            "positionOffset": {
+              "x": 0,
+              "y": 40
+            },
+            "direction": "left",
+            "connectionLimit": 4
+          },
+          {
+            "id": "GROUND",
+            "label": "GROUND lead",
+            "role": "ground",
+            "positionOffset": {
+              "x": 0,
+              "y": 60
+            },
+            "direction": "left",
+            "connectionLimit": 4
+          }
+        ]
+      },
+      {
+        "id": "light4",
+        "type": "light_fixture",
+        "name": "Light #4",
+        "position": {
+          "x": 1090,
+          "y": 530
+        },
+        "properties": {
+          "voltage": 120,
+          "amperage": 0.1,
+          "groupLabel": "Lights #2, #3, & #4\n(Group of 3)"
+        },
+        "terminals": [
+          {
+            "id": "HOT",
+            "label": "HOT lead",
+            "role": "hot_line",
+            "positionOffset": {
+              "x": 0,
+              "y": 20
+            },
+            "direction": "left",
+            "connectionLimit": 4
+          },
+          {
+            "id": "NEUTRAL",
+            "label": "NEUTRAL lead",
+            "role": "neutral",
+            "positionOffset": {
+              "x": 0,
+              "y": 40
+            },
+            "direction": "left",
+            "connectionLimit": 4
+          },
+          {
+            "id": "GROUND",
+            "label": "GROUND lead",
+            "role": "ground",
+            "positionOffset": {
+              "x": 0,
+              "y": 60
+            },
+            "direction": "left",
+            "connectionLimit": 4
+          }
+        ]
+      },
+      {
+        "id": "jn0",
+        "type": "junction",
+        "name": "",
+        "position": {
+          "x": 280,
+          "y": 390
+        },
+        "properties": {
+          "spliceStyle": "dot"
+        },
+        "terminals": [
+          {
+            "id": "J",
+            "label": "Splice",
+            "role": "hot_line",
+            "positionOffset": {
+              "x": 0,
+              "y": 0
+            },
+            "connectionLimit": 6
+          }
+        ]
+      },
+      {
+        "id": "jg0",
+        "type": "junction",
+        "name": "",
+        "position": {
+          "x": 240,
+          "y": 610
+        },
+        "properties": {
+          "spliceStyle": "dot"
+        },
+        "terminals": [
+          {
+            "id": "J",
+            "label": "Splice",
+            "role": "hot_line",
+            "positionOffset": {
+              "x": 0,
+              "y": 0
+            },
+            "connectionLimit": 6
+          }
+        ]
+      },
+      {
+        "id": "jh3",
+        "type": "junction",
+        "name": "",
+        "position": {
+          "x": 1000,
+          "y": 430
+        },
+        "properties": {
+          "spliceStyle": "dot"
+        },
+        "terminals": [
+          {
+            "id": "J",
+            "label": "Splice",
+            "role": "hot_line",
+            "positionOffset": {
+              "x": 0,
+              "y": 0
+            },
+            "connectionLimit": 6
+          }
+        ]
+      },
+      {
+        "id": "jh",
+        "type": "junction",
+        "name": "",
+        "position": {
+          "x": 1000,
+          "y": 470
+        },
+        "properties": {
+          "spliceStyle": "dot"
+        },
+        "terminals": [
+          {
+            "id": "J",
+            "label": "Splice",
+            "role": "hot_line",
+            "positionOffset": {
+              "x": 0,
+              "y": 0
+            },
+            "connectionLimit": 6
+          }
+        ]
+      },
+      {
+        "id": "jn1",
+        "type": "junction",
+        "name": "",
+        "position": {
+          "x": 1030,
+          "y": 190
+        },
+        "properties": {
+          "spliceStyle": "dot"
+        },
+        "terminals": [
+          {
+            "id": "J",
+            "label": "Splice",
+            "role": "hot_line",
+            "positionOffset": {
+              "x": 0,
+              "y": 0
+            },
+            "connectionLimit": 6
+          }
+        ]
+      },
+      {
+        "id": "jn2",
+        "type": "junction",
+        "name": "",
+        "position": {
+          "x": 1030,
+          "y": 330
+        },
+        "properties": {
+          "spliceStyle": "dot"
+        },
+        "terminals": [
+          {
+            "id": "J",
+            "label": "Splice",
+            "role": "hot_line",
+            "positionOffset": {
+              "x": 0,
+              "y": 0
+            },
+            "connectionLimit": 6
+          }
+        ]
+      },
+      {
+        "id": "jn3",
+        "type": "junction",
+        "name": "",
+        "position": {
+          "x": 1030,
+          "y": 450
+        },
+        "properties": {
+          "spliceStyle": "dot"
+        },
+        "terminals": [
+          {
+            "id": "J",
+            "label": "Splice",
+            "role": "hot_line",
+            "positionOffset": {
+              "x": 0,
+              "y": 0
+            },
+            "connectionLimit": 6
+          }
+        ]
+      },
+      {
+        "id": "jg2",
+        "type": "junction",
+        "name": "",
+        "position": {
+          "x": 1060,
+          "y": 350
+        },
+        "properties": {
+          "spliceStyle": "dot"
+        },
+        "terminals": [
+          {
+            "id": "J",
+            "label": "Splice",
+            "role": "hot_line",
+            "positionOffset": {
+              "x": 0,
+              "y": 0
+            },
+            "connectionLimit": 6
+          }
+        ]
+      },
+      {
+        "id": "jg3",
+        "type": "junction",
+        "name": "",
+        "position": {
+          "x": 1060,
+          "y": 470
+        },
+        "properties": {
+          "spliceStyle": "dot"
+        },
+        "terminals": [
+          {
+            "id": "J",
+            "label": "Splice",
+            "role": "hot_line",
+            "positionOffset": {
+              "x": 0,
+              "y": 0
+            },
+            "connectionLimit": 6
+          }
+        ]
+      },
+      {
+        "id": "jg4",
+        "type": "junction",
+        "name": "",
+        "position": {
+          "x": 1060,
+          "y": 590
+        },
+        "properties": {
+          "spliceStyle": "dot"
+        },
+        "terminals": [
+          {
+            "id": "J",
+            "label": "Splice",
+            "role": "hot_line",
+            "positionOffset": {
+              "x": 0,
+              "y": 0
+            },
+            "connectionLimit": 6
+          }
+        ]
+      }
+    ],
+    "wires": [
+      {
+        "id": "wire_1",
+        "fromComponentId": "breaker",
+        "fromTerminalId": "HOT",
+        "toComponentId": "relay",
+        "toTerminalId": "L",
+        "wireType": "hot_line",
+        "colorHex": "#111827",
+        "pathPoints": [
+          {
+            "x": 520,
+            "y": 350
+          },
+          {
+            "x": 520,
+            "y": 440
+          },
+          {
+            "x": 590,
+            "y": 440
+          }
+        ],
+        "routing": "auto",
+        "label": "Hot (Line)"
+      },
+      {
+        "id": "wire_2",
+        "fromComponentId": "breaker",
+        "fromTerminalId": "NEUTRAL",
+        "toComponentId": "jn0",
+        "toTerminalId": "J",
+        "wireType": "neutral",
+        "colorHex": "#F3F4F6",
+        "pathPoints": [],
+        "routing": "auto",
+        "label": "Neutral"
+      },
+      {
+        "id": "wire_3",
+        "fromComponentId": "jn0",
+        "fromTerminalId": "J",
+        "toComponentId": "relay",
+        "toTerminalId": "N",
+        "wireType": "neutral",
+        "colorHex": "#F3F4F6",
+        "pathPoints": [
+          {
+            "x": 480,
+            "y": 390
+          },
+          {
+            "x": 480,
+            "y": 470
+          },
+          {
+            "x": 620,
+            "y": 470
+          }
+        ],
+        "routing": "auto",
+        "label": ""
+      },
+      {
+        "id": "wire_4",
+        "fromComponentId": "relay",
+        "fromTerminalId": "L1",
+        "toComponentId": "light1",
+        "toTerminalId": "HOT",
+        "wireType": "switched_load",
+        "colorHex": "#DC2626",
+        "pathPoints": [
+          {
+            "x": 710,
+            "y": 440
+          },
+          {
+            "x": 920,
+            "y": 440
+          },
+          {
+            "x": 920,
+            "y": 170
+          }
+        ],
+        "routing": "auto",
+        "label": ""
+      },
+      {
+        "id": "wire_5",
+        "fromComponentId": "relay",
+        "fromTerminalId": "L2",
+        "toComponentId": "jh",
+        "toTerminalId": "J",
+        "wireType": "switched_load",
+        "colorHex": "#DC2626",
+        "pathPoints": [
+          {
+            "x": 740,
+            "y": 470
+          }
+        ],
+        "routing": "auto",
+        "label": ""
+      },
+      {
+        "id": "wire_6",
+        "fromComponentId": "jh",
+        "fromTerminalId": "J",
+        "toComponentId": "jh3",
+        "toTerminalId": "J",
+        "wireType": "switched_load",
+        "colorHex": "#DC2626",
+        "pathPoints": [],
+        "routing": "auto",
+        "label": ""
+      },
+      {
+        "id": "wire_7",
+        "fromComponentId": "jh3",
+        "fromTerminalId": "J",
+        "toComponentId": "light2",
+        "toTerminalId": "HOT",
+        "wireType": "switched_load",
+        "colorHex": "#DC2626",
+        "pathPoints": [
+          {
+            "x": 1000,
+            "y": 310
+          }
+        ],
+        "routing": "auto",
+        "label": ""
+      },
+      {
+        "id": "wire_8",
+        "fromComponentId": "jh3",
+        "fromTerminalId": "J",
+        "toComponentId": "light3",
+        "toTerminalId": "HOT",
+        "wireType": "switched_load",
+        "colorHex": "#DC2626",
+        "pathPoints": [],
+        "routing": "auto",
+        "label": ""
+      },
+      {
+        "id": "wire_9",
+        "fromComponentId": "jh",
+        "fromTerminalId": "J",
+        "toComponentId": "light4",
+        "toTerminalId": "HOT",
+        "wireType": "switched_load",
+        "colorHex": "#DC2626",
+        "pathPoints": [
+          {
+            "x": 1000,
+            "y": 550
+          }
+        ],
+        "routing": "auto",
+        "label": ""
+      },
+      {
+        "id": "wire_10",
+        "fromComponentId": "relay",
+        "fromTerminalId": "COM",
+        "toComponentId": "switch",
+        "toTerminalId": "LINE",
+        "wireType": "low_voltage_control",
+        "colorHex": "#2563EB",
+        "pathPoints": [
+          {
+            "x": 770,
+            "y": 550
+          }
+        ],
+        "routing": "auto",
+        "label": ""
+      },
+      {
+        "id": "wire_11",
+        "fromComponentId": "relay",
+        "fromTerminalId": "S1",
+        "toComponentId": "switch",
+        "toTerminalId": "LOAD",
+        "wireType": "low_voltage_control",
+        "colorHex": "#2563EB",
+        "pathPoints": [
+          {
+            "x": 800,
+            "y": 610
+          }
+        ],
+        "routing": "auto",
+        "label": ""
+      },
+      {
+        "id": "wire_12",
+        "fromComponentId": "jn0",
+        "fromTerminalId": "J",
+        "toComponentId": "jn1",
+        "toTerminalId": "J",
+        "wireType": "neutral",
+        "colorHex": "#F3F4F6",
+        "pathPoints": [
+          {
+            "x": 280,
+            "y": 125
+          },
+          {
+            "x": 1030,
+            "y": 125
+          }
+        ],
+        "routing": "auto",
+        "label": ""
+      },
+      {
+        "id": "wire_13",
+        "fromComponentId": "jn1",
+        "fromTerminalId": "J",
+        "toComponentId": "light1",
+        "toTerminalId": "NEUTRAL",
+        "wireType": "neutral",
+        "colorHex": "#F3F4F6",
+        "pathPoints": [],
+        "routing": "auto",
+        "label": ""
+      },
+      {
+        "id": "wire_14",
+        "fromComponentId": "jn1",
+        "fromTerminalId": "J",
+        "toComponentId": "jn2",
+        "toTerminalId": "J",
+        "wireType": "neutral",
+        "colorHex": "#F3F4F6",
+        "pathPoints": [],
+        "routing": "auto",
+        "label": ""
+      },
+      {
+        "id": "wire_15",
+        "fromComponentId": "jn2",
+        "fromTerminalId": "J",
+        "toComponentId": "light2",
+        "toTerminalId": "NEUTRAL",
+        "wireType": "neutral",
+        "colorHex": "#F3F4F6",
+        "pathPoints": [],
+        "routing": "auto",
+        "label": ""
+      },
+      {
+        "id": "wire_16",
+        "fromComponentId": "jn2",
+        "fromTerminalId": "J",
+        "toComponentId": "jn3",
+        "toTerminalId": "J",
+        "wireType": "neutral",
+        "colorHex": "#F3F4F6",
+        "pathPoints": [],
+        "routing": "auto",
+        "label": ""
+      },
+      {
+        "id": "wire_17",
+        "fromComponentId": "jn3",
+        "fromTerminalId": "J",
+        "toComponentId": "light3",
+        "toTerminalId": "NEUTRAL",
+        "wireType": "neutral",
+        "colorHex": "#F3F4F6",
+        "pathPoints": [],
+        "routing": "auto",
+        "label": ""
+      },
+      {
+        "id": "wire_18",
+        "fromComponentId": "jn3",
+        "fromTerminalId": "J",
+        "toComponentId": "light4",
+        "toTerminalId": "NEUTRAL",
+        "wireType": "neutral",
+        "colorHex": "#F3F4F6",
+        "pathPoints": [
+          {
+            "x": 1030,
+            "y": 570
+          }
+        ],
+        "routing": "auto",
+        "label": ""
+      },
+      {
+        "id": "wire_19",
+        "fromComponentId": "breaker",
+        "fromTerminalId": "GROUND",
+        "toComponentId": "jg0",
+        "toTerminalId": "J",
+        "wireType": "ground",
+        "colorHex": "#16A34A",
+        "pathPoints": [
+          {
+            "x": 240,
+            "y": 430
+          }
+        ],
+        "routing": "auto",
+        "label": ""
+      },
+      {
+        "id": "wire_20",
+        "fromComponentId": "jg0",
+        "fromTerminalId": "J",
+        "toComponentId": "switch",
+        "toTerminalId": "GROUND",
+        "wireType": "ground",
+        "colorHex": "#16A34A",
+        "pathPoints": [],
+        "routing": "auto",
+        "label": ""
+      },
+      {
+        "id": "wire_21",
+        "fromComponentId": "jg0",
+        "fromTerminalId": "J",
+        "toComponentId": "jg4",
+        "toTerminalId": "J",
+        "wireType": "ground",
+        "colorHex": "#16A34A",
+        "pathPoints": [
+          {
+            "x": 240,
+            "y": 730
+          },
+          {
+            "x": 1060,
+            "y": 730
+          }
+        ],
+        "routing": "auto",
+        "label": ""
+      },
+      {
+        "id": "wire_22",
+        "fromComponentId": "jg4",
+        "fromTerminalId": "J",
+        "toComponentId": "light4",
+        "toTerminalId": "GROUND",
+        "wireType": "ground",
+        "colorHex": "#16A34A",
+        "pathPoints": [],
+        "routing": "auto",
+        "label": ""
+      },
+      {
+        "id": "wire_23",
+        "fromComponentId": "jg4",
+        "fromTerminalId": "J",
+        "toComponentId": "jg3",
+        "toTerminalId": "J",
+        "wireType": "ground",
+        "colorHex": "#16A34A",
+        "pathPoints": [],
+        "routing": "auto",
+        "label": ""
+      },
+      {
+        "id": "wire_24",
+        "fromComponentId": "jg3",
+        "fromTerminalId": "J",
+        "toComponentId": "light3",
+        "toTerminalId": "GROUND",
+        "wireType": "ground",
+        "colorHex": "#16A34A",
+        "pathPoints": [],
+        "routing": "auto",
+        "label": ""
+      },
+      {
+        "id": "wire_25",
+        "fromComponentId": "jg3",
+        "fromTerminalId": "J",
+        "toComponentId": "jg2",
+        "toTerminalId": "J",
+        "wireType": "ground",
+        "colorHex": "#16A34A",
+        "pathPoints": [],
+        "routing": "auto",
+        "label": ""
+      },
+      {
+        "id": "wire_26",
+        "fromComponentId": "jg2",
+        "fromTerminalId": "J",
+        "toComponentId": "light2",
+        "toTerminalId": "GROUND",
+        "wireType": "ground",
+        "colorHex": "#16A34A",
+        "pathPoints": [],
+        "routing": "auto",
+        "label": ""
+      },
+      {
+        "id": "wire_27",
+        "fromComponentId": "jg2",
+        "fromTerminalId": "J",
+        "toComponentId": "light1",
+        "toTerminalId": "GROUND",
+        "wireType": "ground",
+        "colorHex": "#16A34A",
+        "pathPoints": [
+          {
+            "x": 1060,
+            "y": 210
+          }
+        ],
+        "routing": "auto",
+        "label": ""
+      }
+    ],
+    "labels": [
+      {
+        "id": "label_ch1",
+        "text": "Channel 1:\nSingle Light",
+        "position": {
+          "x": 970,
+          "y": 195
+        }
+      },
+      {
+        "id": "label_ch2",
+        "text": "Channel 2:\nGroup of 3 Lights",
+        "position": {
+          "x": 900,
+          "y": 496
+        }
+      }
+    ],
+    "legend": {
+      "visible": true,
+      "text": {}
+    }
+  }
+}

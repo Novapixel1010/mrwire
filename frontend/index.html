@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>mrwire</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231E3A5F'/%3E%3Cpath d='M5 21H12V11H27' stroke='%23DC2626' stroke-width='4' fill='none'/%3E%3Ccircle cx='12' cy='21' r='4' fill='%23fff'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <aside class="pane left" aria-label="Library">
+      <header class="brand">mrwire</header>
+      <section>
+        <div class="heading"><h2>Diagrams</h2><button id="new" type="button">New</button></div>
+        <ul id="diagrams"></ul>
+      </section>
+      <section>
+        <div class="heading"><h2>Components</h2></div>
+        <div id="palette"></div>
+        <p class="hint">Drag onto the canvas, or click to add.</p>
+      </section>
+    </aside>
+    <main>
+      <div class="toolbar" role="toolbar" aria-label="Canvas tools">
+        <div class="group" id="tools">
+          <button type="button" data-tool="select" title="Select, move and wire (V)">Select</button>
+          <button type="button" data-tool="splice" title="Place a wire nut, or click a wire to splice into it (J)">Wire nut</button>
+          <button type="button" data-tool="text" title="Add a text label (T)">Text</button>
+        </div>
+        <div class="group">
+          <button type="button" id="undo" title="Undo (Ctrl+Z)">Undo</button>
+          <button type="button" id="redo" title="Redo (Ctrl+Shift+Z)">Redo</button>
+        </div>
+        <div class="group">
+          <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+          <button type="button" id="fit" title="Fit the sheet (F)">100%</button>
+          <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+          <button type="button" id="grid" title="Toggle grid (G)">Grid</button>
+        </div>
+        <span class="spacer"></span>
+        <div class="group">
+          <select id="export-area" aria-label="Area to export" title="Area to export">
+            <option value="view">Current view</option>
+            <option value="sheet">Whole sheet</option>
+          </select>
+          <button type="button" id="export-svg">Export SVG</button>
+          <button type="button" id="export-png">Export PNG</button>
+        </div>
+        <button type="button" id="save" class="primary" title="Save (Ctrl+S)">Save</button>
+      </div>
+      <div id="canvas"></div>
+      <p class="status">Drag from terminal to terminal to wire. Drop on a wire to splice into it. Drag the background to pan, scroll to zoom, Shift-drag to select. Double-click text to edit.</p>
+      <div id="toast" role="status" aria-live="polite"></div>
+    </main>
+    <aside class="pane right" aria-label="Inspector">
+      <section id="inspector"></section>
+      <section>
+        <div class="heading"><h2>Checks</h2><span id="issue-count"></span></div>
+        <ul id="issues"></ul>
+        <p class="hint">Drafting aid only. Verify against the NEC, local code and the device manual, or ask a licensed electrician.</p>
+      </section>
+    </aside>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
